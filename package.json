@@ -1,0 +1,89 @@
+{
+  "name": "mena-einvoice",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript SDK for Egypt ETA (e-Invoice v1.0 & e-Receipt v1.2) and Saudi ZATCA (Fatoora Phase 1 & Phase 2 UBL 2.1 XML, W3C C14N 1.1, TLV QR).",
+  "license": "MIT",
+  "author": "Ahmed Mostafa <ahmedmostafa27102002@gmail.com> (https://ahmedmostafa27102002-arch.github.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedmostafa27102002-arch/mena-einvoice.git"
+  },
+  "homepage": "https://ahmedmostafa27102002-arch.github.io/mena-einvoice/",
+  "bugs": {
+    "url": "https://github.com/ahmedmostafa27102002-arch/mena-einvoice/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./eta": {
+      "import": {
+        "types": "./dist/esm/eta/index.d.ts",
+        "default": "./dist/esm/eta/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/eta/index.d.ts",
+        "default": "./dist/cjs/eta/index.js"
+      }
+    },
+    "./zatca": {
+      "import": {
+        "types": "./dist/esm/zatca/index.d.ts",
+        "default": "./dist/esm/zatca/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/zatca/index.d.ts",
+        "default": "./dist/cjs/zatca/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "e-invoicing",
+    "einvoice",
+    "zatca",
+    "zatca-phase-2",
+    "fatoora",
+    "egypt-eta",
+    "eta-einvoice",
+    "ereceipt",
+    "ubl-2.1",
+    "c14n",
+    "tlv-qr",
+    "saudi-arabia",
+    "egypt",
+    "mena",
+    "tax",
+    "vat",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node scripts/build.mjs --clean",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}
